@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Setup - Auto-Meet-Join</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        --glass-bg: rgba(255, 255, 255, 0.1);
+        --glass-border: rgba(255, 255, 255, 0.2);
+        --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.37);
+        --shadow-medium: 0 20px 40px rgba(0, 0, 0, 0.1);
+        --shadow-heavy: 0 25px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      body {
+        background: linear-gradient(
+          -45deg,
+          #667eea,
+          #764ba2,
+          #f093fb,
+          #f5576c,
+          #4facfe,
+          #00f2fe
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 20s ease infinite;
+        font-family: "Inter", sans-serif;
+        min-height: 100vh;
+        padding: 2rem 1rem;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Floating particles */
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        animation: float 6s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      body::before {
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      body::after {
+        bottom: 10%;
+        right: 10%;
+        animation-delay: 3s;
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        25% {
+          background-position: 100% 50%;
+        }
+        50% {
+          background-position: 100% 100%;
+        }
+        75% {
+          background-position: 0% 100%;
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(180deg);
+        }
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 3.5rem;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 30px;
+        box-shadow: var(--shadow-light);
+        padding: 3rem;
+        position: relative;
+        overflow: hidden;
+        animation: slideInDown 0.8s ease-out;
+      }
+
+      @keyframes slideInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          #667eea,
+          #764ba2,
+          #f093fb,
+          #f5576c,
+          #4facfe
+        );
+        background-size: 200% 200%;
+        animation: gradientShift 3s ease infinite;
+      }
+
+      .header::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 50%
+        );
+        animation: rotate 20s linear infinite;
+        z-index: -1;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .logo {
+        font-size: 2.8rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.8rem;
+        letter-spacing: -1px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        animation: gradientShift 4s ease infinite;
+        position: relative;
+      }
+
+      .logo i {
+        font-size: 2.2rem;
+        color: #667eea;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .subtitle {
+        color: #000000;
+        font-size: 1.15rem;
+        font-weight: 400;
+        line-height: 1.7;
+        text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+      }
+
+      .setup-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        box-shadow: var(--shadow-light);
+        padding: 3rem;
+        margin-bottom: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: slideInUp 0.8s ease-out;
+        animation-fill-mode: both;
+      }
+
+      .setup-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .setup-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .setup-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .setup-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: var(--shadow-heavy);
+      }
+
+      .setup-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+      }
+
+      .setup-card::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.05) 0%,
+          transparent 50%
+        );
+        animation: rotate 25s linear infinite;
+        z-index: -1;
+      }
+
+      .setup-card h2 {
+        color: #000000;
+        margin-bottom: 2rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+      }
+
+      .setup-card h2 i {
+        color: #667eea;
+        font-size: 1.3rem;
+        animation: bounce 2s ease-in-out infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      .form-group {
+        margin-bottom: 2rem;
+        position: relative;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.8rem;
+        color: #000000;
+        font-weight: 600;
+        font-size: 1rem;
+        letter-spacing: 0.025em;
+        text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 1.2rem 1.5rem;
+        border-radius: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        font-size: 1rem;
+        font-family: "Inter", sans-serif;
+        box-sizing: border-box;
+        background: rgba(255, 255, 255, 0.1);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        color: #000000;
+        backdrop-filter: blur(10px);
+      }
+
+      input::placeholder {
+        color: rgba(0, 0, 0, 0.6);
+      }
+
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        border-color: #667eea;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
+      }
+
+      .btn {
+        background: var(--success-gradient);
+        color: #ffffff;
+        border: none;
+        border-radius: 16px;
+        padding: 1.2rem 2.5rem;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(67, 233, 123, 0.3);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .btn:hover::before {
+        left: 100%;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(67, 233, 123, 0.4);
+      }
+
+      .btn:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(
+          135deg,
+          rgba(100, 116, 139, 0.8) 0%,
+          rgba(71, 85, 105, 0.8) 100%
+        );
+        box-shadow: 0 8px 25px rgba(100, 116, 139, 0.3);
+      }
+
+      .btn-secondary:hover {
+        box-shadow: 0 15px 35px rgba(100, 116, 139, 0.4);
+      }
+
+      .messages {
+        margin-bottom: 2.5rem;
+      }
+
+      .messages ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .messages li {
+        background: linear-gradient(
+          135deg,
+          rgba(254, 243, 199, 0.95) 0%,
+          rgba(253, 230, 138, 0.95) 100%
+        );
+        color: #000000;
+        border-radius: 16px;
+        padding: 1.2rem 1.5rem;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-left: 5px solid #f59e0b;
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+        backdrop-filter: blur(10px);
+        animation: slideInRight 0.5s ease-out;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .messages li::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transform: translateX(-100%);
+        animation: shimmer 2s infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .help-text {
+        color: #000000;
+        font-size: 0.9rem;
+        margin-top: 0.8rem;
+        line-height: 1.6;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+      }
+
+      .help-text a {
+        color: #0000ff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .help-text a::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #0000ff, #000080);
+        transition: width 0.3s ease;
+      }
+
+      .help-text a:hover::after {
+        width: 100%;
+      }
+
+      .help-text a:hover {
+        color: #000080;
+        text-shadow: 0 0 8px rgba(0, 0, 255, 0.3);
+      }
+
+      .nav-links {
+        text-align: center;
+        margin-top: 4rem;
+        animation: fadeInUp 1s ease-out 0.5s both;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .nav-links a {
+        margin: 0 0.5rem;
+      }
+
+      .platform-icon {
+        margin-right: 0.5rem;
+        font-size: 1.1rem;
+      }
+
+      /* Loading animation for buttons */
+      .btn.loading {
+        pointer-events: none;
+      }
+
+      .btn.loading::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 20px;
+        height: 20px;
+        margin: -10px 0 0 -10px;
+        border: 2px solid transparent;
+        border-top: 2px solid #fff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Responsive design with enhanced breakpoints */
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem;
+        }
+
+        .container {
+          padding: 0 0.5rem;
+        }
+
+        .header {
+          padding: 2.5rem 2rem;
+          border-radius: 24px;
+        }
+
+        .setup-card {
+          padding: 2.5rem 2rem;
+          border-radius: 20px;
+        }
+
+        .logo {
+          font-size: 2.2rem;
+        }
+
+        .logo i {
+          font-size: 1.8rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header {
+          padding: 2rem 1.5rem;
+        }
+
+        .setup-card {
+          padding: 2rem 1.5rem;
+        }
+
+        .logo {
+          font-size: 1.8rem;
+        }
+
+        .logo i {
+          font-size: 1.4rem;
+        }
+
+        .btn {
+          padding: 1rem 2rem;
+          font-size: 0.95rem;
+        }
+      }
+
+      /* Dark mode support */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --glass-bg: rgba(0, 0, 0, 0.2);
+          --glass-border: rgba(255, 255, 255, 0.1);
+        }
+      }
+
+      /* Reduced motion support */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">
+          <i class="fas fa-cog"></i>
+          Auto-Meet-Join
+        </div>
+        <div class="subtitle">Configuration Setup</div>
+      </div>
+
+      <div class="messages">
+        {% with messages = get_flashed_messages() %} {% if messages %}
+        <ul>
+          {% for message in messages %}
+          <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %} {% endwith %}
+      </div>
+
+      <!-- Zoom Setup -->
+      <div class="setup-card">
+        <h2>
+          <i class="fas fa-video"></i>
+          Zoom API Configuration
+        </h2>
+        <form
+          method="post"
+          action="{{ url_for('setup_zoom') }}"
+          class="config-form"
+        >
+          <div class="form-group">
+            <label for="zoom_client_id">
+              <i class="fas fa-key"></i> Client ID
+            </label>
+            <input
+              type="text"
+              id="zoom_client_id"
+              name="zoom_client_id"
+              value="{{ config.zoom.client_id }}"
+              placeholder="Enter Zoom Client ID"
+            />
+            <div class="help-text">
+              Get this from your Zoom App Marketplace application
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="zoom_client_secret">
+              <i class="fas fa-lock"></i> Client Secret
+            </label>
+            <input
+              type="password"
+              id="zoom_client_secret"
+              name="zoom_client_secret"
+              value="{{ config.zoom.client_secret }}"
+              placeholder="Enter Zoom Client Secret"
+            />
+            <div class="help-text">
+              Get this from your Zoom App Marketplace application
+            </div>
+          </div>
+          <button type="submit" class="btn">
+            <i class="fas fa-save"></i> Save Zoom Configuration
+          </button>
+        </form>
+      </div>
+
+      <!-- Teams Setup -->
+      <div class="setup-card">
+        <h2>
+          <i class="fab fa-microsoft"></i>
+          Microsoft Teams API Configuration
+        </h2>
+        <form
+          method="post"
+          action="{{ url_for('setup_teams') }}"
+          class="config-form"
+        >
+          <div class="form-group">
+            <label for="teams_client_id">
+              <i class="fas fa-key"></i> Client ID
+            </label>
+            <input
+              type="text"
+              id="teams_client_id"
+              name="teams_client_id"
+              value="{{ config.teams.client_id }}"
+              placeholder="Enter Teams Client ID"
+            />
+            <div class="help-text">
+              Get this from your Azure AD application registration
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="teams_client_secret">
+              <i class="fas fa-lock"></i> Client Secret
+            </label>
+            <input
+              type="password"
+              id="teams_client_secret"
+              name="teams_client_secret"
+              value="{{ config.teams.client_secret }}"
+              placeholder="Enter Teams Client Secret"
+            />
+            <div class="help-text">
+              Get this from your Azure AD application registration
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="teams_tenant_id">
+              <i class="fas fa-building"></i> Tenant ID (Optional)
+            </label>
+            <input
+              type="text"
+              id="teams_tenant_id"
+              name="teams_tenant_id"
+              value="{{ config.teams.tenant_id }}"
+              placeholder="Enter Tenant ID or leave empty for common"
+            />
+            <div class="help-text">
+              Your Azure AD tenant ID. Leave empty to use 'common'
+            </div>
+          </div>
+          <button type="submit" class="btn">
+            <i class="fas fa-save"></i> Save Teams Configuration
+          </button>
+        </form>
+      </div>
+
+      <!-- HuggingFace Setup -->
+      <div class="setup-card">
+        <h2>
+          <i class="fas fa-brain"></i>
+          HuggingFace Token
+        </h2>
+        <form
+          method="post"
+          action="{{ url_for('setup_huggingface') }}"
+          class="config-form"
+        >
+          <div class="form-group">
+            <label for="huggingface_token">
+              <i class="fas fa-token"></i> HuggingFace Token
+            </label>
+            <input
+              type="password"
+              id="huggingface_token"
+              name="huggingface_token"
+              value="{{ config.huggingface_token }}"
+              placeholder="Enter your HuggingFace token"
+            />
+            <div class="help-text">
+              Get this from
+              <a href="https://huggingface.co/settings/tokens" target="_blank"
+                >HuggingFace settings</a
+              >
+            </div>
+          </div>
+          <button type="submit" class="btn">
+            <i class="fas fa-save"></i> Save HuggingFace Token
+          </button>
+        </form>
+      </div>
+
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+          <i class="fas fa-arrow-left"></i> Back to Main
+        </a>
+      </div>
+    </div>
+
+    <script>
+      // Enhanced form interactions
+      document.addEventListener("DOMContentLoaded", function () {
+        const forms = document.querySelectorAll(".config-form");
+        const inputs = document.querySelectorAll("input");
+        const buttons = document.querySelectorAll(".btn");
+
+        // Add focus animations
+        inputs.forEach((input) => {
+          input.addEventListener("focus", function () {
+            this.parentElement.style.transform = "scale(1.02)";
+            this.parentElement.style.transition = "transform 0.3s ease";
+          });
+
+          input.addEventListener("blur", function () {
+            this.parentElement.style.transform = "scale(1)";
+          });
+        });
+
+        // Form submission with loading state
+        forms.forEach((form) => {
+          form.addEventListener("submit", function (e) {
+            const submitBtn = this.querySelector(".btn");
+            const originalText = submitBtn.innerHTML;
+
+            submitBtn.classList.add("loading");
+            submitBtn.innerHTML =
+              '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+            // Re-enable after 3 seconds if no response
+            setTimeout(() => {
+              submitBtn.classList.remove("loading");
+              submitBtn.innerHTML = originalText;
+            }, 3000);
+          });
+        });
+
+        // Button hover effects
+        buttons.forEach((btn) => {
+          btn.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-3px) scale(1.02)";
+          });
+
+          btn.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0) scale(1)";
+          });
+        });
+
+        // Parallax effect on mouse move
+        document.addEventListener("mousemove", function (e) {
+          const cards = document.querySelectorAll(".setup-card");
+          const x = (window.innerWidth - e.pageX) / 100;
+          const y = (window.innerHeight - e.pageY) / 100;
+
+          cards.forEach((card, index) => {
+            const delay = index * 0.1;
+            card.style.transform = `translateY(0) rotateX(${
+              y * 0.5
+            }deg) rotateY(${x * 0.5}deg)`;
+          });
+        });
+
+        // Animate cards on scroll
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll(".setup-card").forEach((card) => {
+          observer.observe(card);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "zoom": {
+    "client_id": "QGab_nBSnC0bzClKCSa2w",
+    "client_secret": "u8fRkZVpS0yNv3NGndUU00ZZ7rOYsj4J",
+    "redirect_uri": "http://localhost:5000/zoom/callback"
+  },
+  "teams": {
+    "client_id": "123123123",
+    "client_secret": "123123123",
+    "redirect_uri": "http://localhost:5000/teams/callback",
+    "tenant_id": "123123123"
+  },
+  "huggingface_token": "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",
+  "reference_samples": {
+    "Alice": "alice.wav",
+    "Bob": "bob.wav"
+  }
+}
